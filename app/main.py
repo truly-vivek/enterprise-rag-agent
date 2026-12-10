@@ -256,3 +256,9 @@ def search_knowledge_base(question: str, top_k: int = 5) -> list[dict]:
     if not 1 <= top_k <= 20:
         raise ValueError("top_k must be between 1 and 20")
     return knowledge_base().search(question, top_k)
+
+
+# Enterprise operations agent routes
+from app.operations import router as operations_router
+
+app.include_router(operations_router)
